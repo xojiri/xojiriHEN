@@ -32,8 +32,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download -R "${{ github.repository }}" -p payload.bin \
-            -O docs/xojirihen.bin --clobber
+          mkdir -p /tmp/rel
+          gh release download -R "${{ github.repository }}" \
+            -p payload.bin -p xojiriHEN-PS4.elf --clobber -D /tmp/rel
+          python3 tools/make_web_payload.py /tmp/rel/payload.bin \
+            /tmp/rel/xojiriHEN-PS4.elf docs/xojirihen.bin
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
