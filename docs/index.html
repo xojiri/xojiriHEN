@@ -1,138 +1,68 @@
 <!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>xojiriHEN — HEN pour PS4 et PS5</title>
-<meta name="description" content="xojiriHEN : un seul homebrew enabler pour PS4 et PS5. Toolbox native, plugins instantanés, cheats, installateur de paquets.">
-<link rel="icon" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/logo.png">
-<link rel="stylesheet" href="style.css">
-<meta property="og:title" content="xojiriHEN">
-<meta property="og:description" content="Un seul HEN pour PS4 et PS5.">
-<meta property="og:image" content="assets/logo.png">
-</head>
-<body>
+<html class="landing" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>xojiriHEN</title>
+    <meta name="description" content="Load xojiriHEN on a PS4 from the console browser." />
+    <link rel="icon" href="assets/favicon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Every run starts from here. jb.js arms the chain only when the run
+         page was reached from this page, so a browser restoring its last
+         session cannot set it off with nobody watching. -->
+    <div id="brand"><b>xojiriHEN</b></div>
 
-<header class="topbar">
-  <a class="brand" href="index.html">
-    <img src="assets/favicon.png" alt="" width="28" height="28">
-    <span>xojiriHEN</span>
-  </a>
-  <nav>
-    <a href="launch.html">Lancer</a>
-    <a href="https://github.com/xojiri/xojiriHEN">GitHub</a>
-    <a href="https://github.com/xojiri/xojiriHEN/releases/latest" class="btn btn-small">Télécharger</a>
-  </nav>
-</header>
+    <div class="shell">
+      <img class="meme" src="assets/logo.png" alt="" />
 
-<main>
+      <main class="panel">
+        <p class="lede">PS4 firmware 12.00 &ndash; 14.02</p>
 
-<section class="hero">
-  <div class="glow"></div>
-  <img class="hero-logo" src="assets/logo.png" alt="Logo xojiriHEN : un chat noir aux yeux bleus" width="220" height="220">
-  <h1>xojiriHEN</h1>
-  <p class="lede">Un seul homebrew enabler pour PS4 et PS5.<br>Toolbox native, plugins chargés avant le jeu, cheats et installateur de paquets.</p>
-  <div class="actions">
-    <a class="btn" href="launch.html">Lancer sur la console</a>
-    <a class="btn btn-ghost" href="https://github.com/xojiri/xojiriHEN/releases/latest">Télécharger</a>
-  </div>
-  <p class="console-line" id="console-line"></p>
-  <ul class="chips">
-    <li>PS4 4.74 → 14.04</li>
-    <li>PS5 avec exploit noyau</li>
-    <li>GPLv3+</li>
-  </ul>
-</section>
+        <form class="pick" id="pick">
+          <label class="opt">
+            <input type="radio" name="payload" value="xojiri" checked />
+            <span>xojiriHEN</span>
+          </label>
 
-<section class="steps">
-  <h2>Démarrage en 3 étapes</h2>
-  <ol class="grid three">
-    <li class="card">
-      <span class="num">1</span>
-      <h3>Exploit</h3>
-      <p>Lance l'exploit de ta console et de ton firmware, comme d'habitude.</p>
-    </li>
-    <li class="card">
-      <span class="num">2</span>
-      <h3>Charge xojiriHEN</h3>
-      <p><b>PS4</b> : <code>payload.bin</code> par l'hôte d'exploit ou l'USB, ou <code>xojiriHEN-PS4.elf</code> sur le port 9021.<br>
-         <b>PS5</b> : <code>xojiriHEN-PS5.elf</code> sur le port 9021.</p>
-    </li>
-    <li class="card">
-      <span class="num">3</span>
-      <h3>Ouvre la toolbox</h3>
-      <p><b>Réglages &gt; ★ xojiriHEN Toolbox</b>, ou l'entrée de la toolbox dans le menu rapide.</p>
-    </li>
-  </ol>
-  <p class="hint"><a href="launch.html">Page de lancement</a> — commande prête à copier pour envoyer le payload depuis un PC.</p>
-</section>
+          <label class="opt opt-auto">
+            <input type="checkbox" id="auto" checked />
+            <span>autostart</span>
+          </label>
 
-<section>
-  <h2>Ce qu'il y a dedans</h2>
-  <div class="grid three">
-    <article class="card">
-      <h3>Toolbox</h3>
-      <p>Des pages natives dans les Réglages et le menu rapide, atteignables partout avec un raccourci manette.</p>
-    </article>
-    <article class="card">
-      <h3>Plugins instantanés</h3>
-      <p>Le jeu est retenu à son point d'entrée. Les plugins sont en place avant la première ligne de code du jeu.</p>
-    </article>
-    <article class="card">
-      <h3>Cheats</h3>
-      <p>Cheats et codes master du jeu en cours, depuis la toolbox, le menu du jeu ou un raccourci.</p>
-    </article>
-    <article class="card">
-      <h3>Installateur de paquets</h3>
-      <p>Tous les paquets du stockage interne et des disques branchés. Un par un, ou en file d'attente.</p>
-    </article>
-    <article class="card">
-      <h3>Overlay</h3>
-      <p>Images par seconde, CPU, mémoire, températures et vitesse du ventilateur, dessinés sur le jeu.</p>
-    </article>
-    <article class="card">
-      <h3>Dossiers PS5</h3>
-      <p>Des dossiers sur l'écran d'accueil PS5, ce que le système n'a jamais su faire.</p>
-    </article>
-  </div>
-</section>
+          <button class="btn" type="submit">start</button>
+          <p class="count" id="count"></p>
+          <p class="count" id="cache" aria-live="polite"></p>
+        </form>
 
-<section class="split">
-  <div>
-    <h2>Fichiers</h2>
-    <p>Tout est rangé dans <code>/data/xojiriHEN/</code> : payloads, plugins, pkgs, logs et <code>config.ini</code>.
-    La toolbox écrit ces fichiers pour toi. Tu peux les modifier par FTP.</p>
-    <p><a href="https://github.com/xojiri/xojiriHEN/blob/main/docs/configuration.md">Voir tous les fichiers et leurs clés</a></p>
-  </div>
-  <div>
-    <h2>Services</h2>
-    <table class="ports">
-      <tr><td>ELF Loader</td><td>9021</td></tr>
-      <tr><td>FTP</td><td>2121</td></tr>
-      <tr><td>Kernel Log</td><td>3232</td></tr>
-      <tr><td>Web</td><td>8080</td></tr>
-      <tr><td>Discord RPC</td><td>8000</td></tr>
-    </table>
-  </div>
-</section>
+        <p class="detect" id="detect"></p>
 
-<section class="callout">
-  <h2>Un souci ?</h2>
-  <p>Les logs sont dans <code>/data/xojiriHEN/logs/</code> (<code>bootstrapper.txt</code> et <code>daemon.txt</code>), à récupérer par FTP.
-  Pour voir la sortie en direct, branche un client TCP sur le port 3232.</p>
-  <p>Avant de redémarrer la console, essaie <b>Reload ShellUI</b> ou <b>Restart Daemon</b> dans <b>Configuration &gt; Debug</b>.</p>
-</section>
+        <p class="links">
+          <a href="about.html">about</a> &middot;
+          <a href="https://github.com/xojiri/xojiriHEN">github</a>
+        </p>
+      </main>
+    </div>
 
-</main>
-
-<footer>
-  <img src="assets/favicon.png" alt="" width="24" height="24">
-  <p>xojiriHEN — code source sous <a href="https://github.com/xojiri/xojiriHEN/blob/main/LICENSE">GPLv3+</a>.
-  Moteur d'origine par <a href="https://github.com/ItsJokerZz">ItsJokerZz</a> et la scène homebrew PlayStation.</p>
-  <p class="fine">Projet non officiel, sans lien avec Sony Interactive Entertainment.</p>
-</footer>
-
-<script src="app.js"></script>
-</body>
+    <p class="byline">xojiriHEN</p>
+    <script src="launch.js"></script>
+    <script>
+      (function () {
+        var ua = navigator.userAgent || "";
+        var m = ua.match(/PlayStation 4\/([0-9.]+)/i);
+        var el = document.getElementById("detect");
+        if (!el) return;
+        if (m) {
+          el.textContent = "PS4 " + m[1] + " detected";
+          el.className = "detect ok";
+        } else if (/PlayStation 5/i.test(ua)) {
+          el.textContent = "PS5 detected - this page is for PS4";
+          el.className = "detect warn";
+        } else {
+          el.textContent = "open this page in the PS4 browser";
+        }
+      })();
+    </script>
+  </body>
 </html>

@@ -54,8 +54,7 @@ The ★ xojiriHEN Toolbox lives in the system Settings and the quick menu. On PS
   - Once per boot xojiriHEN checks the latest release in the background and shows a notification when it is newer than the running one
   - The download is kept as `/data/xojiriHEN/latest.elf`. Each time xojiriHEN loads, it starts that file instead if it is newer, and deletes it if it is older, so a build you send yourself is never replaced by a stale one
 - **About**: version and build
-  - **Credits**, **Testers**, **References**
-  - **Support**: QR codes to donate, report issues and join the Discord
+  - **Support**: QR codes to report issues and join the Discord
 
 ## Configuration
 

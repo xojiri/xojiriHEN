@@ -27,27 +27,6 @@ along with this program; see the file COPYING. If not, see
 #include "toolbox_internal.h"
 
 namespace {
-constexpr const char *credit_lines[] = {
-    "LightningMods   John Tornblom   EchoStretch   Specter   Sleirsgoevy",
-    "earthonion   OSM (Master Odin)   SiSTRo   Flatz   qwertyoruiopz",
-    "fail0verflow   Kiwidog   ChendoChap   Drakmor   Buzzer-re   Znullptr",
-    "Al-Azif   BestPig   Sonic-Iso   zecoxao   SocraticBliss   Biorn1950",
-    "idc   Joonie   Vortex   red_prig   Kernel Panic   TheMagịcalBlob",
-    "Niels Lohmann   Lee Thomason   kokke   Lasse Collin   Igor Pavlov",
-    "Tsuda Kageyu   Michael Maltsev   Andrey Unis   Vyacheslav Patkov",
-    "illusionyy   Bucanero   ... and everyone else <3"};
-
-constexpr const char *tester_lines[] = {
-    "Thank you to everyone who tested " NAME_SYM " on their consoles.",
-    "ArabPixel   kalaposfos   zReal   Grum   GOTAY   RaringM   Nobody64   "
-    "Optus"};
-
-constexpr const char *reference_lines[] = {
-    "etaHEN (+ its forks)   PS4-HEN   Orbis Toolbox",
-    "kstuff   NineS   OpenOrbis", "PS4/PS5 Payload SDK   elfldr   StubMaker",
-    "MinHook   nlohmann/json   TinyXML-2",
-    "tiny-AES-c   XZ Embedded   psdevwiki.com"};
-
 void append_lines(XMLDocument &doc, XMLElement *list, const char *prefix,
                   const std::vector<std::string> &lines, bool centered = true) {
   if (centered)
@@ -73,13 +52,7 @@ void append_about_page(XMLDocument &doc, XMLElement *list, const char *page) {
   if (!strcmp(page, "id_credits")) {
     lines.push_back(std::string("Thanks for choosing " NAME_SYM " ") +
                     version_name + " (build " + build_number +
-                    "), open-source by xojiri, built on ItsJokerZz's engine.");
-  } else if (!strcmp(page, "id_about_credits")) {
-    lines.assign(std::begin(credit_lines), std::end(credit_lines));
-  } else if (!strcmp(page, "id_about_testers")) {
-    lines.assign(std::begin(tester_lines), std::end(tester_lines));
-  } else if (!strcmp(page, "id_about_references")) {
-    lines.assign(std::begin(reference_lines), std::end(reference_lines));
+                    "), open-source by xojiri.");
   } else {
     return;
   }

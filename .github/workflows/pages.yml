@@ -27,6 +27,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      - name: Take the latest payload
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download -R "${{ github.repository }}" -p payload.bin \
+            -O docs/xojirihen.bin --clobber
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 

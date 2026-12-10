@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>xojiriHEN — HEN for PS4 and PS5</title>
+<meta name="description" content="xojiriHEN: one homebrew enabler for PS4 and PS5. Native toolbox, instant plugins, cheats, package installer.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="stylesheet" href="about.css">
+<meta property="og:title" content="xojiriHEN">
+<meta property="og:description" content="One HEN for PS4 and PS5.">
+<meta property="og:image" content="assets/logo.png">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <img src="assets/favicon.png" alt="" width="28" height="28">
+    <span>xojiriHEN</span>
+  </a>
+  <nav>
+    <a href="index.html">Launch</a>
+    <a href="https://github.com/xojiri/xojiriHEN">GitHub</a>
+    <a href="https://github.com/xojiri/xojiriHEN/releases/latest" class="btn btn-small">Download</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="glow"></div>
+  <img class="hero-logo" src="assets/logo.png" alt="xojiriHEN logo: a black cat with blue eyes" width="220" height="220">
+  <h1>xojiriHEN</h1>
+  <p class="lede">One homebrew enabler for PS4 and PS5.<br>Native toolbox, plugins loaded before the game, cheats and a package installer.</p>
+  <div class="actions">
+    <a class="btn" href="index.html">Launch on console</a>
+    <a class="btn btn-ghost" href="https://github.com/xojiri/xojiriHEN/releases/latest">Download</a>
+  </div>
+  <p class="console-line" id="console-line"></p>
+  <ul class="chips">
+    <li>PS4 4.74 → 14.04</li>
+    <li>PS5 with a kernel exploit</li>
+    <li>GPLv3+</li>
+  </ul>
+</section>
+
+<section class="steps">
+  <h2>Three steps</h2>
+  <ol class="grid three">
+    <li class="card">
+      <span class="num">1</span>
+      <h3>Exploit</h3>
+      <p>Run the exploit for your console and firmware, as usual.</p>
+    </li>
+    <li class="card">
+      <span class="num">2</span>
+      <h3>Load xojiriHEN</h3>
+      <p><b>PS4</b>: <code>payload.bin</code> from your exploit host or a USB drive, or <code>xojiriHEN-PS4.elf</code> on port 9021.<br>
+         <b>PS5</b>: <code>xojiriHEN-PS5.elf</code> on port 9021.</p>
+    </li>
+    <li class="card">
+      <span class="num">3</span>
+      <h3>Open the toolbox</h3>
+      <p><b>Settings &gt; ★ xojiriHEN Toolbox</b>, or the toolbox entry in the quick menu.</p>
+    </li>
+  </ol>
+  <p class="hint"><a href="index.html">Launcher page</a> — open it in the console browser and press start.</p>
+</section>
+
+<section>
+  <h2>What is inside</h2>
+  <div class="grid three">
+    <article class="card">
+      <h3>Toolbox</h3>
+      <p>Native pages in Settings and the quick menu, reachable from anywhere with a controller shortcut.</p>
+    </article>
+    <article class="card">
+      <h3>Instant plugins</h3>
+      <p>The game is held at its entry point. Plugins are in place before the first line of the game's own code.</p>
+    </article>
+    <article class="card">
+      <h3>Cheats</h3>
+      <p>Cheats and master codes for the running game, from the toolbox, the game menu or a shortcut.</p>
+    </article>
+    <article class="card">
+      <h3>Package installer</h3>
+      <p>Every package on internal storage and on connected drives. One at a time, or a queue.</p>
+    </article>
+    <article class="card">
+      <h3>Overlay</h3>
+      <p>Frame rate, CPU, memory, temperatures and fan speed, drawn over the game.</p>
+    </article>
+    <article class="card">
+      <h3>PS5 folders</h3>
+      <p>Folders on the PS5 home screen, something the system never had.</p>
+    </article>
+  </div>
+</section>
+
+<section class="split">
+  <div>
+    <h2>Files</h2>
+    <p>Everything lives in <code>/data/xojiriHEN/</code>: payloads, plugins, pkgs, logs and <code>config.ini</code>.
+    The toolbox writes these files for you. You can edit them over FTP.</p>
+    <p><a href="https://github.com/xojiri/xojiriHEN/blob/main/docs/configuration.md">See every file and key</a></p>
+  </div>
+  <div>
+    <h2>Services</h2>
+    <table class="ports">
+      <tr><td>ELF Loader</td><td>9021</td></tr>
+      <tr><td>FTP</td><td>2121</td></tr>
+      <tr><td>Kernel Log</td><td>3232</td></tr>
+      <tr><td>Web</td><td>8080</td></tr>
+      <tr><td>Discord RPC</td><td>8000</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="callout">
+  <h2>Something wrong?</h2>
+  <p>Logs are in <code>/data/xojiriHEN/logs/</code> (<code>bootstrapper.txt</code> and <code>daemon.txt</code>). Take them over FTP.
+  For live output, connect a TCP client to port 3232.</p>
+  <p>Before you reboot, try <b>Reload ShellUI</b> or <b>Restart Daemon</b> in <b>Configuration &gt; Debug</b>.</p>
+</section>
+
+</main>
+
+<footer>
+  <img src="assets/favicon.png" alt="" width="24" height="24">
+  <p>xojiriHEN — source under <a href="https://github.com/xojiri/xojiriHEN/blob/main/LICENSE">GPLv3+</a>.</p>
+  <p class="fine">Unofficial project, not linked to Sony Interactive Entertainment.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
