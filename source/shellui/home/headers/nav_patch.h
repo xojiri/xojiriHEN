@@ -29,7 +29,7 @@ struct MonoObject;
 #define CONTROL_CENTER_TITLE_ID "NPXS40003"
 #define LIBRARY_TITLE_ID "NPXS40071"
 
-#define HOMEUI_NAV_URI_PREFIX NAME "?Toolbox="
+#define HOMEUI_NAV_URI_PREFIX "xojiri?Toolbox="
 #define HOMEUI_NAV_URI HOMEUI_NAV_URI_PREFIX "1"
 
 #define HOMEUI_NAV_TITLE NAME_SYM " Toolbox"

@@ -117,7 +117,7 @@ static inline void hen_tmp_prepare() {
 #define HOME_FOLDERS_FILE HEN_DIRECTORY "folders.json"
 
 #define HOMEUI_NAV_ICON_DIR "/system_ex/vsh_asset/"
-#define HOMEUI_NAV_ICON_FILE NAME "ic.png"
+#define HOMEUI_NAV_ICON_FILE "xojiricatpng"
 #define HOMEUI_NAV_ICON HOMEUI_NAV_ICON_DIR HOMEUI_NAV_ICON_FILE
 #define HOMEUI_NAV_ITEM_ICON_1 "h1.png"
 #define HOMEUI_NAV_ITEM_ICON_2 "h2.png"
