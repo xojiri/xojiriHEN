@@ -60,7 +60,7 @@ along with this program; see the file COPYING. If not, see
 
 #endif
 
-#define TOOLBOX_TITLE "★ " NAME_SYM " Toolbox"
+#define TOOLBOX_TITLE "★ " NAME " Toolbox"
 
 #define RPC_SERVER_PORT 8000
 
@@ -125,6 +125,6 @@ static inline void hen_tmp_prepare() {
 #define HOMEUI_NAV_ITEM_ICON_4 "h4.png"
 #define HOMEUI_NAV_ITEM_ICON_5 "h5.png"
 
-#define RNPS_SICON_NAME "xojirihen_sicon"
+#define RNPS_SICON_NAME "xojiri_sicon"
 
 #endif

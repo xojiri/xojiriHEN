@@ -74,14 +74,14 @@ void patch_bundle_strings(unsigned char *buffer, int *size_ptr,
 
   static_assert(sizeof(row_label) == sizeof(row_stock),
                 "the settings row must keep its byte length in the bundle");
-  static_assert(sizeof(NAME " Toolbox") <= sizeof("Debug Settings"),
+  static_assert(sizeof(NAME) <= sizeof("Debug Settings"),
                 "the bundle label cannot grow past the string it replaces");
   static_assert(sizeof(RNPS_SICON_NAME) == sizeof("icon_setting"),
                 "the sicon name must match the texture id it replaces");
 
   replace_all(buffer, size_ptr, actual_size, row_stock, row_label);
 
-  replace_all(buffer, size_ptr, actual_size, "Debug Settings", NAME " Toolbox");
+  replace_all(buffer, size_ptr, actual_size, "Debug Settings", NAME);
 
   replace_all(buffer, size_ptr, actual_size, "icon_setting", RNPS_SICON_NAME);
 }
