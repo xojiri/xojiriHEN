@@ -163,6 +163,16 @@ jobs:
       - name: Build
         run: ./source/build_project.sh ${{ matrix.console }} --no-color < /dev/null
 
+      - name: Show build errors
+        if: failure()
+        run: |
+          for f in output/*/logs/build.log; do
+            [ -f "$f" ] || continue
+            grep -E "error:|FAILED|Error [0-9]" "$f" | tail -12 | while IFS= read -r line; do
+              echo "::error file=$f::$line"
+            done
+          done
+
       - name: Upload build
         uses: actions/upload-artifact@v4
         with:
