@@ -1,51 +1,85 @@
 <!doctype html>
-<html class="landing" lang="en">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>xojiriHEN</title>
-    <meta name="description" content="Load xojiriHEN on a PS4 from the console browser." />
+    <title>xojiriHEN — launch on PS4</title>
+    <meta name="description" content="Run the PS4 kernel exploit from the console browser and load xojiriHEN." />
+    <meta name="theme-color" content="#070b14" />
     <link rel="icon" href="assets/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/logo.png" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <!-- Every run starts from here. jb.js arms the chain only when the run
          page was reached from this page, so a browser restoring its last
          session cannot set it off with nobody watching. -->
-    <div id="brand"><b>xojiriHEN</b></div>
+    <header class="bar">
+      <a class="mark" href="index.html">
+        <img src="assets/favicon.png" alt="" width="26" height="26" />
+        <b>xojiriHEN</b>
+      </a>
+      <nav>
+        <a href="about.html">About</a>
+        <a href="https://github.com/xojiri/xojiriHEN">GitHub</a>
+        <a class="ghost" href="https://github.com/xojiri/xojiriHEN/releases/latest">Download</a>
+      </nav>
+    </header>
 
-    <div class="shell">
-      <img class="meme" src="assets/logo.png" alt="" />
+    <main class="stage">
+      <div class="halo" aria-hidden="true"></div>
 
-      <main class="panel">
-        <p class="lede">PS4 firmware 12.00 &ndash; 14.02</p>
+      <section class="art">
+        <img class="cat" src="assets/logo.png" alt="xojiriHEN: a black cat with blue eyes" />
+        <p class="tag">One HEN for PS4 and PS5</p>
+      </section>
+
+      <section class="panel">
+        <p class="eyebrow">Web launcher</p>
+        <h1>Load xojiriHEN<br />from the browser</h1>
+        <p class="sub">
+          Runs the kernel exploit for PS4 firmware <b>12.00 – 14.02</b>, then starts
+          xojiriHEN. Nothing is installed on the console.
+        </p>
 
         <form class="pick" id="pick">
-          <label class="opt">
+          <label class="row">
             <input type="radio" name="payload" value="xojiri" checked />
-            <span>xojiriHEN</span>
+            <span class="tick" aria-hidden="true"></span>
+            <span class="row-text">
+              <b>xojiriHEN</b>
+              <small>HEN, toolbox, plugins, cheats</small>
+            </span>
+            <span class="pill">PS4</span>
           </label>
 
-          <label class="opt opt-auto">
+          <label class="row switch">
             <input type="checkbox" id="auto" checked />
-            <span>autostart</span>
+            <span class="track" aria-hidden="true"><span class="knob"></span></span>
+            <span class="row-text">
+              <b>Autostart</b>
+              <small>begin five seconds after the page opens</small>
+            </span>
           </label>
 
-          <button class="btn" type="submit">start</button>
-          <p class="count" id="count"></p>
-          <p class="count" id="cache" aria-live="polite"></p>
+          <button class="start" type="submit">Start</button>
+
+          <p class="status" id="count" aria-live="polite"></p>
+          <p class="status dim" id="cache" aria-live="polite"></p>
         </form>
 
         <p class="detect" id="detect"></p>
+      </section>
+    </main>
 
-        <p class="links">
-          <a href="about.html">about</a> &middot;
-          <a href="https://github.com/xojiri/xojiriHEN">github</a>
-        </p>
-      </main>
-    </div>
+    <footer class="foot">
+      <span>v2.00</span>
+      <span class="dot">·</span>
+      <a href="https://github.com/xojiri/xojiriHEN/blob/main/LICENSE">GPLv3+</a>
+      <span class="dot">·</span>
+      <span>not linked to Sony Interactive Entertainment</span>
+    </footer>
 
-    <p class="byline">xojiriHEN</p>
     <script src="launch.js"></script>
     <script>
       (function () {
@@ -57,10 +91,10 @@
           el.textContent = "PS4 " + m[1] + " detected";
           el.className = "detect ok";
         } else if (/PlayStation 5/i.test(ua)) {
-          el.textContent = "PS5 detected - this page is for PS4";
+          el.textContent = "PS5 detected — this page is for PS4";
           el.className = "detect warn";
         } else {
-          el.textContent = "open this page in the PS4 browser";
+          el.textContent = "Open this page in the PS4 browser";
         }
       })();
     </script>
