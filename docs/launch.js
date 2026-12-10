@@ -9,11 +9,13 @@ var TARGET = {
 
 var AUTOSTART_SECONDS = 5;
 var STORE_KEY = "xojirihen.choice";
+var MEM_KEY = "xojirihen.mem";
 
 var form = document.getElementById("pick");
 var autoBox = document.getElementById("auto");
 var countEl = document.getElementById("count");
 var cacheEl = document.getElementById("cache");
+var memoryEl = document.getElementById("memory");
 var ticker = null;
 var waitingForCache = false;
 var cacheTimer = null;
@@ -150,6 +152,21 @@ function picked() {
   return radio ? radio.value : "xojiri";
 }
 
+/* Shown under the panel. The console raises its own "not enough memory"
+   dialog when the browser has too little free RAM, and that stops the run --
+   so the line asks for the one thing the user can do about it. When a run
+   already hit it, the level says what the next run does differently. */
+function memoryNote() {
+  if (!memoryEl) return;
+  var level = 0;
+  try {
+    level = parseInt(sessionStorage.getItem(MEM_KEY) || "0", 10) || 0;
+  } catch (e) {}
+  memoryEl.textContent =
+    "Close any running game before you start - the browser needs the memory." +
+    (level > 0 ? " Low memory mode " + level + " is on." : "");
+}
+
 function start() {
   stopClock();
   /* A newer build is already on disk: take it and come back as a fresh page
@@ -231,4 +248,5 @@ form.addEventListener("change", function (ev) {
 
 restore();
 cacheNote();
+memoryNote();
 if (autoBox.checked) startClock();

@@ -33,6 +33,12 @@ function showRetry() {
 
 const WATCHDOG_MS = 45000;
 let terminal = false;
+/* Set when core.js gave up because it could not allocate the groom. It is the
+   one failure that must not be retried in the same page. */
+let ranOutOfMemory = false;
+/* Set once the kernel stage is entered. From then on the handles may be
+   armed, so the page must not walk away -- not even for a memory error. */
+let kernelStageRan = false;
 const watchdog = setInterval(function () {
   if (terminal) return;
   if (Date.now() - lastMark > WATCHDOG_MS) {
@@ -239,6 +245,14 @@ if (SHOW_LOG && !SENT_HOME && document.body) document.body.className = "log";
    handles armed, and then only a cold start is safe. */
 function finishUI(ok, ran) {
   endWatchdog();
+  /* A good run clears the low-memory step, so the next boot of the browser
+     starts at the normal profile again. */
+  if (ok) {
+    try {
+      sessionStorage.removeItem(MEM_KEY);
+      sessionStorage.removeItem(MEM_STEP_KEY);
+    } catch (e) {}
+  }
   if (SHOW_LOG || !document.body) return;
   const m = document.getElementById("msg");
   if (m)
@@ -249,6 +263,63 @@ function finishUI(ok, ran) {
         : "Refresh the page and run again";
   document.body.className = ok ? "done" : "fail";
 }
+/* The memory level is carried in sessionStorage, because a console has no
+   keyboard: nobody retypes the URL with ?mem= on it. core.js reads this key
+   before it sizes the groom. */
+const MEM_KEY = "xojirihen.mem";
+const MEM_STEP_KEY = "xojirihen.mem.steps";
+const MEM_MAX_STEP = 2;
+
+function memoryLevel() {
+  let level = 0;
+  const q = parseInt(params.get("mem") || "", 10);
+  if (Number.isFinite(q) && q > 0 && q <= 5) return q;
+  try {
+    level = parseInt(sessionStorage.getItem(MEM_KEY) || "0", 10) || 0;
+  } catch (e) {}
+  return level >= 0 && level <= 5 ? level : 0;
+}
+
+/* Out of memory is the one failure that gets worse when repeated: each ask
+   for 32 MB more ends in the console's own "not enough memory" dialog, and a
+   page that keeps asking ends with the browser gone. So the page stops
+   asking. It writes the next lighter profile into sessionStorage and returns
+   to the landing page, which restarts from there. The step is bounded, so a
+   console that is simply full ends on a message, not on a restart. */
+function memoryFallback() {
+  let steps = 0;
+  try {
+    steps = parseInt(sessionStorage.getItem(MEM_STEP_KEY) || "0", 10) || 0;
+  } catch (e) {}
+
+  const level = memoryLevel();
+  const next = Math.min(5, level + 1);
+
+  if (steps < MEM_MAX_STEP && next > level) {
+    try {
+      sessionStorage.setItem(MEM_STEP_KEY, String(steps + 1));
+      sessionStorage.setItem(MEM_KEY, String(next));
+    } catch (e) {}
+    endWatchdog();
+    try {
+      mark("MEMORY-STEP", "level " + level + " -> " + next);
+      state("not enough memory - back in a moment with a lighter heap", "warn");
+    } catch (e) {}
+    setTimeout(function () {
+      try { location.replace("index.html"); } catch (e) {}
+    }, 800);
+    return true;
+  }
+
+  endWatchdog();
+  try { state("not enough memory", "fail"); } catch (e) {}
+  showNotice(
+    "The browser has too little free memory. Close the game (and any other " +
+      "app), close the browser tabs you do not need, then open this page again.",
+  );
+  return false;
+}
+
 function mark(tag, detail) {
   lastMark = Date.now();
   const raw = detail;
@@ -607,11 +678,14 @@ let mainMf = null,
     const PRIMITIVE_LOUD = /FAIL|ERROR|THREW|RETRY|ABORT|PASS/i;
     const carrier = await establishPrimitive({
       maxAttempts: ATTEMPTS,
-      onEvent: (t, d, a) =>
+      onEvent: (t, d, a) => {
+        if (t === "CORE-GIVE-UP" && /out-of-memory/.test(String(d || "")))
+          ranOutOfMemory = true;
         (PRIMITIVE_LOUD.test(t) ? mark : trace)(
           t,
           (a != null ? "[" + a + "] " : "") + (d || ""),
-        ),
+        );
+      },
     });
     installWindowP(carrier, { promote: false });
     if (!window.p) throw new Error("window.p was not installed");
@@ -924,6 +998,7 @@ let mainMf = null,
           /* set before the call, not after: a throw inside the chain can
              still have fired a shot, and that is the case `ran` is for */
           agRan = true;
+          kernelStageRan = true;
           agOk = !!(await ag.runXojirihen(agCtx));
         }
       } catch (agError) {
@@ -948,6 +1023,16 @@ let mainMf = null,
     try { finishUI(false); } catch (e) {}
   } catch (eOuter) {
     try { mark("JB-THREW", (eOuter && eOuter.message) || String(eOuter)); } catch (e) {}
+    if (
+      !kernelStageRan &&
+      (ranOutOfMemory ||
+        /out of memory|not enough memory|allocation failed/i.test(
+          String((eOuter && eOuter.message) || eOuter || ""),
+        ))
+    ) {
+      memoryFallback();
+      return;
+    }
     endWatchdog();
     // Put it on the television. A failure in the WebKit stage touched
     // NOTHING -- no apm unit spent, no kernel byte written. Reopening the

@@ -20,11 +20,20 @@ const HX1400_LIGHT_CORE =
 // a carrier that starts small and grows only as far as coverage demands --
 // see CARRIER_CAP below. A fixed profile caps the carrier harder and drains
 // less, which is worth trying when a console keeps missing.
+/* A page that ran out of memory leaves the next level here, so the reload
+   from the landing page starts lighter without anyone editing the URL on a
+   console. An explicit ?mem= still wins, so the old knobs keep working. */
+const MEM_KEY = "xojirihen.mem";
+
 const HX_MEM_LEVEL = (function () {
   try {
     const q = new URLSearchParams(location.search).get("mem");
-    const n = parseInt(q || (HX1400_LIGHT_CORE ? "2" : "0"), 10);
-    if (Number.isFinite(n) && n >= 1 && n <= 5) return n;
+    if (q !== null) {
+      const n = parseInt(q, 10);
+      if (Number.isFinite(n) && n >= 1 && n <= 5) return n;
+    }
+    const kept = parseInt(sessionStorage.getItem(MEM_KEY) || "", 10);
+    if (Number.isFinite(kept) && kept >= 1 && kept <= 5) return kept;
   } catch (e) {}
 
   return HX1400_LIGHT_CORE ? 2 : 0;
@@ -145,6 +154,22 @@ function growCarrier(minSlots) {
   return true;
 }
 
+/* WebKit says "I could not allocate that" in a few shapes, and only these
+   are memory. Everything else keeps the ordinary retry, which costs nothing
+   but time. */
+function memoryError(error) {
+  if (error === null || error === undefined) return false;
+  const name = String(error.name || "");
+  const msg = String(error.message || "");
+  if (
+    /out of memory|not enough memory|allocation failed|low memory|exceeds the maximum/i.test(
+      msg,
+    )
+  )
+    return true;
+  return name === "RangeError" && /allocat|buffer|size|length/i.test(msg);
+}
+
 // fakeHost becomes a dictionary (three `delete`s), and a dictionary lets the
 // GC rearrange things. Between building it and the critical load sit 65,532
 // objects, a serialization of this graph, the carrier butterfly with its
@@ -256,6 +281,7 @@ let attemptNumber = 0;
 let attemptCeiling = 0;
 let keepIndex = 0;
 let stopped = false;
+let memoryStarved = false;
 let keepAlive = null;
 let onEvent = null;
 let criticalBarrier = null;
@@ -525,7 +551,25 @@ function giveUp(reason) {
     );
 }
 
+/* One attempt that could not get its buffers is not a miss worth retrying:
+   the next one asks for the same bytes, and a WebKit that cannot answer
+   answers with the console's own "not enough memory" dialog and then kills
+   the page. So a memory failure ends the run in this page. jb.js reads the
+   reason, steps the heap profile down and reloads. Nothing in the kernel was
+   touched, so that costs one page load and nothing else. */
+function memoryGiveUp() {
+  if (!memoryStarved) return false;
+  emit(
+    "MEMORY-LOW",
+    `${(compositionError && compositionError.name) || "Error"}:` +
+      String((compositionError && compositionError.message) || "").slice(0, 80),
+  );
+  giveUp("out-of-memory");
+  return true;
+}
+
 function failed() {
+  if (memoryGiveUp()) return;
   if (ceilingReached()) {
     giveUp("attempt-ceiling");
     return;
@@ -578,6 +622,7 @@ function releaseAttemptAllocations() {
 
 function scheduleSafeRetry(reason) {
   if (retryScheduled || stopped) return;
+  if (memoryGiveUp()) return;
   const candidateStateSafe =
     !candidateEverReturned || (zeroHeaderMiss && !candidateMutationStarted);
 
@@ -732,6 +777,7 @@ function startAttempt() {
     buildAndStoreGraph();
     prepareAddrof();
   } catch (error) {
+    if (memoryError(error)) memoryStarved = true;
     finishEarlySafeAttempt(
       "SETUP-THREW",
       `${error?.name}:${String(error?.message).slice(0, 80)}`,
@@ -1297,6 +1343,7 @@ function runGroomAndLoad() {
     retrySafe = true;
     compositionError = error;
     compositionState = -1;
+    if (memoryError(error)) memoryStarved = true;
   }
   reportComposition();
 }
@@ -1688,6 +1735,7 @@ export function establishPrimitive(options) {
 
   running = true;
   stopped = false;
+  memoryStarved = false;
   attemptNumber = 1;
   try {
     sessionStorage.removeItem(attemptKey);
