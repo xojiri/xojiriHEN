@@ -64,13 +64,17 @@ cd xojiriHEN
 
 The first build downloads and builds everything listed below, so it takes longer than the ones after it. When it finishes, `output/PS4/` holds `xojiriHEN.elf` and `payload.bin`, and `output/PS5/` holds `xojiriHEN.elf`.
 
-For the web launcher, copy the PS4 payload into the site:
+For the web launcher, put the PS4 payload into the site. The loader starts the
+file at its first byte, and the payload's `_start` is not at offset 0 of a file
+that starts with it, so the file gets a five byte `jmp` in front:
 
 ```sh
-cp output/PS4/payload.bin docs/xojirihen.bin
+python3 tools/make_web_payload.py output/PS4/payload.bin \
+    output/PS4/xojiriHEN.elf docs/xojirihen.bin
 ```
 
-The Pages workflow also takes `payload.bin` from the latest release and puts it there, so a release is enough once the site is published.
+The Pages workflow does the same with `payload.bin` from the latest release, so
+a release is enough once the site is published.
 
 To publish a release that **Update xojiriHEN** can find, attach the two ELFs as `xojiriHEN-PS4.elf` and `xojiriHEN-PS5.elf`. The version and build come from `source/common/source/version.cpp`, and each build counts the build number up by one.
 

@@ -6,10 +6,10 @@
 # Free Software Foundation; either version 3, or (at your option) any
 # later version.
 #
-# This program is distributed in the hope that it will be useful,
-# but WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-# GNU General Public License for more details.
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+# General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
 # along with this program; see the file COPYING. If not, see
@@ -18,25 +18,20 @@
 """Put a jmp in front of the PS4 payload, for the web loader.
 
 The loader maps the file at an address it picks, then starts a thread at the
-first byte. The payload is position independent, but its entry point is not
-at offset 0, so the file has to begin with a jump to it.
+first byte. payload.bin is the bootstrapper linked with ENTRY(_start) and its
+_start is the first byte of .text, so the entry is offset 0 of the file -- a
+jmp of +0 from the end of the five byte instruction lands exactly there. The
+displacement is NOT taken from the ELF header: that value is the entry of the
+compressed bootstrapper ELF, which is a different image, and jumping to it
+lands inside the packed data.
 
 Usage:
     python3 tools/make_web_payload.py payload.bin xojiriHEN-PS4.elf out.bin
+
+The ELF argument is kept for the callers that pass it; it is not read.
 """
 
-import struct
 import sys
-
-
-def entry_offset(elf_path):
-    with open(elf_path, "rb") as handle:
-        header = handle.read(64)
-
-    if header[:4] != b"\x7fELF" or header[4] != 2:
-        raise SystemExit("%s is not a 64-bit ELF" % elf_path)
-
-    return struct.unpack_from("<Q", header, 0x18)[0]
 
 
 def main():
@@ -44,7 +39,7 @@ def main():
         print(__doc__.strip())
         return 2
 
-    flat_path, elf_path, out_path = sys.argv[1:]
+    flat_path, _elf_path, out_path = sys.argv[1:]
 
     with open(flat_path, "rb") as handle:
         flat = handle.read()
@@ -58,14 +53,13 @@ def main():
         print("%s already starts with a jmp" % flat_path)
         return 0
 
-    entry = entry_offset(elf_path)
-    target = entry + 5
-    jump = b"\xE9" + struct.pack("<i", target - 5)
+    # jmp +0: the next instruction is the first byte of the real payload.
+    jump = b"\xE9\x00\x00\x00\x00"
 
     with open(out_path, "wb") as handle:
         handle.write(jump + flat)
 
-    print("wrote %s: jmp +0x%x, %d bytes" % (out_path, target, len(jump) + len(flat)))
+    print("wrote %s: jmp +5, %d bytes" % (out_path, len(jump) + len(flat)))
     return 0
 
 
