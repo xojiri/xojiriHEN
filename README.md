@@ -70,7 +70,7 @@ nc <console-ip> 9021 < xojiriHEN-PS4.elf
 </p>
 
 Open **[xojiri.github.io/xojiriHEN](https://xojiri.github.io/xojiriHEN/)** in the PS4 browser and press **Start**.
-The page runs the kernel exploit for PS4 firmware **12.00 to 14.02** and loads xojiriHEN when it is done.
+The page runs the kernel exploit for PS4 firmware **11.00 to 14.02** and loads xojiriHEN when it is done.
 Nothing is installed on the console; the pages are static files.
 
 Tick **autostart** and the run begins five seconds after the page opens.
